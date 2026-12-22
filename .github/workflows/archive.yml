@@ -2,7 +2,7 @@ name: Archive my portfolio maps
 on:
   push:
     branches: [main]
-    paths: ["tools/photos.json", "tools/import_photos.py"]
+    paths: [".github/workflows/archive.yml", "tools/photos.json", "tools/import_photos.py"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,12 +15,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: Retrieve the published map files
         run: python3 tools/import_photos.py
-      - name: Save original media with my website
+      - name: Prepare web previews and map contact sheet
+        run: |
+          if ! command -v convert; then
+            sudo apt-get update -q
+            sudo apt-get install -y imagemagick
+          fi
+          mkdir -p docs/previews
+          for src in docs/media/*; do
+            name=$(basename "$src")
+            convert "$src" -auto-orient -thumbnail '960x960>' -background white -alpha remove -strip -quality 86 "docs/previews/${name%.*}.jpg"
+          done
+          montage docs/previews/*.jpg -tile 4x -geometry '235x165+4+4' -quality 80 tools/gallery.jpg
+      - name: Save portfolio assets
         run: |
           git config user.name "Cedric Singa"
           git config user.email "28785750+csinga@users.noreply.github.com"
-          git add -- docs/media/
+          git add -- docs/media/ docs/previews/ tools/gallery.jpg
           if ! git diff --cached --quiet; then
-            git commit -m "Preserve original maps and portrait from my Wix portfolio"
+            git commit -m "Prepare lightweight gallery previews and a contact sheet"
             git push origin HEAD:main
           fi
