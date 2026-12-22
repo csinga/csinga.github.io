@@ -1,0 +1,509 @@
+[
+  {
+    "key": "cumberland",
+    "repo": "cumberland-cover-change",
+    "title": "Cumberland in two snapshots",
+    "place": "Maryland, USA",
+    "theme": "Land cover",
+    "date": "2014 and 2024",
+    "lead": "Which parts of Cumberland changed land cover over a decade?",
+    "detail": "I compared the same geographic footprint in two classified scenes. The long legends retain distinctions among developed land, agriculture and vegetation that disappear when all change is shown in one color. A transition table separates land that stayed in the same class from gains and losses that cancel one another in a net figure.",
+    "tools": "GIS, change detection, cross-tabulation",
+    "images": [
+      {
+        "id": "cumberland",
+        "src": "cumberland.png",
+        "alt": "Paired Cumberland classifications and their land cover legends"
+      }
+    ]
+  },
+  {
+    "key": "jackson",
+    "repo": "jackson-forest-hotspots",
+    "title": "Where forest loss clusters",
+    "place": "Jackson County, Oregon",
+    "theme": "Forests",
+    "date": "2000 to 2024",
+    "lead": "Forest disturbance in southern Oregon forms clusters that cross roads and administrative boundaries.",
+    "detail": "I used the Hansen Global Forest Change data with roads, water bodies and place names to put three levels of loss intensity in context. The high-loss class helps prioritize a closer review of the satellite record. Fire, harvest and other disturbances can produce similar signals, so a hotspot alone cannot establish the cause.",
+    "tools": "Global Forest Change, GIS, spatial statistics",
+    "images": [
+      {
+        "id": "jackson",
+        "src": "jackson.png",
+        "alt": "Forest loss intensity across Jackson County, from low in yellow to high in red"
+      }
+    ]
+  },
+  {
+    "key": "burlington",
+    "repo": "burlington-land-cover",
+    "title": "Wetlands, farms and urban edges",
+    "place": "Burlington County, New Jersey",
+    "theme": "Land cover",
+    "date": "2026",
+    "lead": "A countywide land cover map connects the developed northwest to the forest and wetland mosaics farther south.",
+    "detail": "I mapped built surfaces, farmland, forest and wetlands alongside roads and waterways. In the accompanying analysis I count connected wetland patches and measure how much farmland shares an edge with developed land. These measures depend on cell size and on the chosen definition of a connection.",
+    "tools": "Remote sensing, classification, landscape ecology",
+    "images": [
+      {
+        "id": "burlington",
+        "src": "burlington.png",
+        "alt": "Burlington County land cover with reference layers and county locator"
+      }
+    ]
+  },
+  {
+    "key": "westmoreland",
+    "repo": "westmoreland-land-use",
+    "title": "Development across Westmoreland",
+    "place": "Pennsylvania, USA",
+    "theme": "Land cover",
+    "date": "2026",
+    "lead": "A developed area can be a wooded subdivision, a commercial center or a dense corridor.",
+    "detail": "I kept development intensity in the classification and mapped it alongside forest and agriculture. Grouping the results by planning zone makes it possible to compare areas of different sizes and identify places where a single developed category would obscure the local mix.",
+    "tools": "GIS, land use, zonal statistics",
+    "images": [
+      {
+        "id": "westmoreland",
+        "src": "westmoreland.png",
+        "alt": "Westmoreland County land use and land cover classes"
+      }
+    ]
+  },
+  {
+    "key": "nj-care",
+    "repo": "nj-long-term-care-access",
+    "title": "Distance to long-term care",
+    "place": "New Jersey, USA",
+    "theme": "Cities & access",
+    "date": "April 2026",
+    "lead": "How far is the nearest long-term care facility for communities across New Jersey?",
+    "detail": "I divided proximity into three bands using 3 km and 8 km cutoffs in a projected coordinate system. Facility locations and roads give context to the statewide pattern. A distance band answers a planning question about proximity. Bed capacity, travel time and individual eligibility require separate data.",
+    "tools": "EPSG 5070, proximity analysis, public services",
+    "images": [
+      {
+        "id": "nj-care",
+        "src": "nj-care.png",
+        "alt": "New Jersey proximity to care facilities with green, amber and red service bands"
+      }
+    ]
+  },
+  {
+    "key": "manhattan",
+    "repo": "manhattan-land-cover",
+    "title": "Manhattan from Landsat",
+    "place": "New York City, USA",
+    "theme": "Land cover",
+    "date": "2024 imagery · April 2026",
+    "lead": "Central Park stands out against the dense grid of Manhattan even when the city is reduced to four classes.",
+    "detail": "I grouped Landsat 8 imagery into water, open space or vegetation, and two levels of built intensity. Park boundaries help check what each class represents on the ground. A single pixel can mix buildings, trees and pavement, especially along the river or at the edge of a park.",
+    "tools": "Landsat 8, spectral classification, GIS",
+    "images": [
+      {
+        "id": "manhattan",
+        "src": "manhattan.png",
+        "alt": "Manhattan in four classes with Central Park and the reservoir visible"
+      }
+    ]
+  },
+  {
+    "key": "virunga",
+    "repo": "virunga-impact-assessment",
+    "title": "Terrain and habitat in Virunga",
+    "place": "Albertine Rift, DR Congo",
+    "theme": "Terrain & risk",
+    "date": "2000 to 2010",
+    "lead": "Where could proposed oil infrastructure in Block V overlap sensitive landscapes around Lake Edward?",
+    "detail": "I contributed land cover, elevation and forest change mapping to an environmental assessment near Virunga National Park. I used Landsat and SRTM data to examine slopes, drainage, savanna, wetlands, forests and settled areas. The maps establish the landscape context for reviewing possible impacts. They cannot attribute existing change to a proposed development.",
+    "tools": "SRTM, Landsat, ArcGIS, QGIS",
+    "images": [
+      {
+        "id": "virunga-1",
+        "src": "virunga-1.jpg",
+        "alt": "Relief, settlements and protected areas near Lake Edward"
+      },
+      {
+        "id": "okapi-4",
+        "src": "okapi-4.jpg",
+        "alt": "Land cover and field views around Nyakakoma"
+      },
+      {
+        "id": "okapi-2",
+        "src": "okapi-2.jpg",
+        "alt": "Elevation, drainage and terrain profile for Block V"
+      }
+    ]
+  },
+  {
+    "key": "coast",
+    "repo": "atlantic-shoreline-change",
+    "title": "A changing Atlantic shoreline",
+    "place": "Muanda, DR Congo",
+    "theme": "Terrain & risk",
+    "date": "1988 to 2025",
+    "lead": "Five shoreline positions trace coastal change near Muanda, from the Atlantic shore to the Congo River estuary.",
+    "detail": "I compared shoreline lines from 1988, 2000, 2015, 2019 and 2025 with a land cover map of mangroves, savanna, forest, cleared ground and settlements. The insets show how a narrow strip of erosion can matter at the scale of a building. The companion code estimates movement on cross-shore transects and reports positional uncertainty.",
+    "tools": "Landsat, QGIS, shoreline change",
+    "images": [
+      {
+        "id": "coast-8",
+        "src": "coast-8.jpg",
+        "alt": "Shoreline positions near Muanda and Banana with site photographs"
+      },
+      {
+        "id": "coast-2",
+        "src": "coast-2.jpg",
+        "alt": "Coastal land cover and the Congo River estuary"
+      }
+    ]
+  },
+  {
+    "key": "malaria",
+    "repo": "MalariaDetection",
+    "title": "Classifying blood cell images",
+    "place": "MIT Professional Education",
+    "theme": "Machine learning",
+    "date": "2024",
+    "lead": "Can a convolutional neural network distinguish two classes of microscopy images on held-out data?",
+    "detail": "For my applied data science capstone I explored labeled red blood cell images, normalization, convolutional networks and VGG16. I reviewed learning curves and a confusion matrix along with precision, recall and F1. The two archived notebook runs scored 51.77% and 49.04% on 2,600 test images. These exploratory results are close to chance and do not establish clinical performance.",
+    "tools": "Python, TensorFlow, Keras, OpenCV, VGG16",
+    "images": [
+      {
+        "id": "malaria-1",
+        "src": "malaria-1.jpg",
+        "alt": "A sample grid of labeled blood cell images"
+      },
+      {
+        "id": "malaria-2",
+        "src": "malaria-2.jpg",
+        "alt": "Confusion matrix and class metrics from the image classification exercise"
+      }
+    ]
+  },
+  {
+    "key": "open-cities",
+    "repo": "open-cities-kinshasa",
+    "title": "Flood and erosion in Kinshasa",
+    "place": "Open Cities Africa · DR Congo",
+    "theme": "Terrain & risk",
+    "date": "Urban resilience",
+    "lead": "In Kinshasa, gullies can interrupt a route to a school while river flooding threatens homes a few streets away.",
+    "detail": "As part of Open Cities Africa, I worked with satellite imagery, field surveys, institutional layers and OpenStreetMap digitizing campaigns. We mapped buildings, roads, drainage channels, schools, health facilities and erosion zones. Reading the neighborhood maps together shows where multiple hazards affect the same infrastructure and where on-site verification is most useful.",
+    "tools": "OpenStreetMap, mobile surveys, GIS, digitizing",
+    "images": [
+      {
+        "id": "open-cities-1",
+        "src": "open-cities-1.jpg",
+        "alt": "Erosion zones, roads and vulnerable services"
+      },
+      {
+        "id": "open-cities-2",
+        "src": "open-cities-2.jpg",
+        "alt": "Satellite view of streets and buildings in the study area"
+      },
+      {
+        "id": "open-cities-3",
+        "src": "open-cities-3.png",
+        "alt": "Flood exposure zones and neighborhood infrastructure"
+      },
+      {
+        "id": "kinshasa-nine",
+        "src": "kinshasa-nine.jpg",
+        "alt": "Neighborhood detail of river-adjacent exposure"
+      },
+      {
+        "id": "kinshasa-twelve",
+        "src": "kinshasa-twelve.jpg",
+        "alt": "Aerial view of a second urban mapping area"
+      }
+    ]
+  },
+  {
+    "key": "loss",
+    "repo": "Forest-Cover-Loss-Analysis-GIS-Project",
+    "title": "How far does forest loss extend?",
+    "place": "Central Africa",
+    "theme": "Forests",
+    "date": "2000, 2005 and 2010",
+    "lead": "The apparent size of a forest disturbance cluster depends on how far you draw its boundary.",
+    "detail": "I processed FACET classes for primary forest, secondary forest and wooded savanna. I filtered and polygonized the loss pixels, then applied a 10 hectare patch threshold. The two areas contained 2,511 and 6,277 qualifying patches. I compared buffers of 200 m, 500 m, 1 km and 10 km. The smallest distances preserved local clusters while the largest merged neighboring sites.",
+    "tools": "FACET, ArcGIS Pro, ENVI, GDAL",
+    "images": [
+      {
+        "id": "loss-1",
+        "src": "loss-1.jpg",
+        "alt": "First study area with buffer comparisons around forest loss"
+      },
+      {
+        "id": "loss-2",
+        "src": "loss-2.jpg",
+        "alt": "Second study area with forest loss patches and enlarged details"
+      }
+    ]
+  },
+  {
+    "key": "planning",
+    "repo": "urban-infrastructure-atlas",
+    "title": "Streets, rivers and public services",
+    "place": "Central Africa",
+    "theme": "Cities & access",
+    "date": "Urban planning",
+    "lead": "A bridge can matter more to local access than the distance between two points on a city map.",
+    "detail": "I organized roads, river channels, contours, boundaries and facilities into separate QGIS layers. Residential and commercial zones show how settlement relates to floodplains and crossings. The public code tests what happens to connections between neighborhoods and services when a crossing is removed.",
+    "tools": "QGIS, cartography, network analysis",
+    "images": [
+      {
+        "id": "planning-1",
+        "src": "planning-1.jpg",
+        "alt": "Urban land cover and transport on both banks of a river"
+      },
+      {
+        "id": "planning-2",
+        "src": "planning-2.jpg",
+        "alt": "Street network, public buildings, contours and waterways"
+      }
+    ]
+  },
+  {
+    "key": "imagery",
+    "repo": "satellite-imagery-inventory",
+    "title": "Where high-resolution imagery exists",
+    "place": "Conservation landscapes",
+    "theme": "Land cover",
+    "date": "Image inventory",
+    "lead": "Before planning a survey, I need to know which areas already have usable satellite coverage.",
+    "detail": "I checked partner archives for acquisition date, sensor, resolution, image quality and geographic footprint. The inventory covered WorldView-1, QuickBird, IKONOS, Landsat and SRTM. Overlaying the footprints reveals gaps that a count of available scenes will miss, especially when several acquisitions cover the same location.",
+    "tools": "ArcGIS, metadata, footprint overlays",
+    "images": [
+      {
+        "id": "imagery-1",
+        "src": "imagery-1.jpg",
+        "alt": "Image footprints and four grayscale sample scenes from the archive"
+      }
+    ]
+  },
+  {
+    "key": "bas-uele",
+    "repo": "bas-uele-land-use",
+    "title": "Forest edges and settlement",
+    "place": "Bas-Uele, DR Congo",
+    "theme": "Forests",
+    "date": "Land use",
+    "lead": "The provincial map puts local clearing around Aketi and Buta into a wider landscape of forest and wetlands.",
+    "detail": "I brought vegetation, agricultural land, regrowth, protected areas, roads and settlements into QGIS. The two detail plates show where clearing meets the road network. Comparing loss as a fraction of available forest makes distance bands easier to compare. Road proximity alone does not explain why a site was cleared.",
+    "tools": "QGIS, satellite classification, spatial overlays",
+    "images": [
+      {
+        "id": "bas-uele",
+        "src": "bas-uele.jpg",
+        "alt": "Four adjoining sheets of the provincial land use map"
+      },
+      {
+        "id": "bas-uele-2",
+        "src": "bas-uele-2.jpg",
+        "alt": "Clearing and detail views around Aketi"
+      },
+      {
+        "id": "bas-uele-3",
+        "src": "bas-uele-3.jpg",
+        "alt": "Forest and settlement patterns around Buta"
+      }
+    ]
+  },
+  {
+    "key": "denver",
+    "repo": "denver-transit-access",
+    "title": "Connecting metropolitan Denver",
+    "place": "Colorado, USA",
+    "theme": "Cities & access",
+    "date": "Transport network",
+    "lead": "How do highways, rail lines and bus routes connect neighborhoods with jobs and the airport?",
+    "detail": "I mapped major roads and transit corridors across metropolitan Denver, including connections to downtown and Denver International Airport. The companion model follows a trip from the first walk to the final transfer, counting waiting time and staying on the same vehicle separately. It illustrates why a line on a map can overstate practical access.",
+    "tools": "Network analysis, public transit, GIS",
+    "images": [
+      {
+        "id": "denver-1",
+        "src": "denver-1.png",
+        "alt": "Denver metropolitan transportation corridors and major destinations"
+      }
+    ]
+  },
+  {
+    "key": "tshopo",
+    "repo": "tshopo-forest-hotspots",
+    "title": "Patterns of clearing in Tshopo",
+    "place": "Tshopo, DR Congo",
+    "theme": "Forests",
+    "date": "Concession monitoring",
+    "lead": "Satellite observations help separate recurring disturbance from newly affected parts of a concession.",
+    "detail": "I mapped concentrations of forest loss in and around concession boundaries. Comparing successive periods highlights places that merit field review. The public example retains the annual sequence for each area so a short, intense event can be distinguished from a persistent pattern.",
+    "tools": "Earth observation, spatial clustering, forestry",
+    "images": [
+      {
+        "id": "tshopo-1",
+        "src": "tshopo-1.jpg",
+        "alt": "Forest disturbance and concession boundaries in Tshopo"
+      },
+      {
+        "id": "tshopo-2",
+        "src": "tshopo-2.jpg",
+        "alt": "Second view of clearing in the concession landscape"
+      }
+    ]
+  },
+  {
+    "key": "fire",
+    "repo": "congo-basin-fire-monitoring",
+    "title": "Tracing fire from orbit",
+    "place": "Congo Basin",
+    "theme": "Terrain & risk",
+    "date": "2006, 2010 and 2016",
+    "lead": "The same landscape looks different in an active fire layer and a later image of the burn scar.",
+    "detail": "I compared historical satellite scenes, fire detections and mapped classes such as forest, water, cloud and burned land. The detailed images show conditions at three dates. I use repeated detections to flag areas for review and keep those counts separate from estimates of burned hectares.",
+    "tools": "Landsat, MODIS, QGIS, ENVI",
+    "images": [
+      {
+        "id": "forest-fires",
+        "src": "forest-fires.jpg",
+        "alt": "Mapped fire extent, detection intensity and satellite image details at three dates"
+      }
+    ]
+  },
+  {
+    "key": "facet",
+    "repo": "facet-forest-atlases",
+    "title": "Three countries, one forest atlas series",
+    "place": "Central Africa · FACET",
+    "theme": "Forests",
+    "date": "2000, 2005 and 2010",
+    "lead": "The FACET atlases document forest cover and change in the Democratic Republic of the Congo, Gabon and the Republic of the Congo.",
+    "detail": "I produced maps for the collaborative FACET program at OSFAC. We interpreted Landsat observations across three reference years and used field evidence to review forest classes. The national sheets retain local geography and the original design of the series. The code follows individual cells through all three dates, including loss followed by regrowth.",
+    "tools": "FACET, Landsat, field validation, cartography",
+    "images": [
+      {
+        "id": "facet-drc",
+        "src": "facet-drc.jpg",
+        "alt": "Democratic Republic of the Congo forest atlas"
+      },
+      {
+        "id": "facet-gabon",
+        "src": "facet-gabon.jpg",
+        "alt": "Gabon forest atlas"
+      },
+      {
+        "id": "facet-congo",
+        "src": "facet-congo.jpg",
+        "alt": "Republic of the Congo forest atlas"
+      }
+    ]
+  },
+  {
+    "key": "napa",
+    "repo": "napa-valley-ndvi",
+    "title": "Vegetation across Napa Valley",
+    "place": "California, USA",
+    "theme": "Land cover",
+    "date": "Landsat 8",
+    "lead": "Near-infrared reflectance separates patches of dense vegetation from sparsely covered land and water.",
+    "detail": "I mapped five NDVI classes from Landsat 8, keeping the original breakpoints at −0.1, 0.1, 0.3 and 0.5. The false-color inset shows the scene behind the classification. Greenness depends on season, irrigation and cover type, so a single image cannot diagnose plant health.",
+    "tools": "Landsat 8, NDVI, surface reflectance",
+    "images": [
+      {
+        "id": "napa",
+        "src": "napa.png",
+        "alt": "Napa vegetation classes and false-color Landsat inset"
+      }
+    ]
+  },
+  {
+    "key": "chester",
+    "repo": "chester-county-land-cover",
+    "title": "Land cover in Chester County",
+    "place": "Pennsylvania, USA",
+    "theme": "Land cover",
+    "date": "County mapping",
+    "lead": "A detailed land cover legend makes it possible to examine the mix of agriculture, woodland and development across Chester County.",
+    "detail": "I mapped the county at several levels of development intensity and kept the reference layers separate. In the companion workflow, independent reference samples test whether the mapped classes are accurate. Weighting by mapped area avoids giving a rare class the same influence as a widespread one.",
+    "tools": "Land classification, GIS, accuracy assessment",
+    "images": [
+      {
+        "id": "chester",
+        "src": "chester.png",
+        "alt": "Chester County classification and reference layers"
+      }
+    ]
+  },
+  {
+    "key": "texas",
+    "repo": "texas-population-cartography",
+    "title": "Population map design in Texas",
+    "place": "Texas, USA",
+    "theme": "Cities & access",
+    "date": "Cartographic study",
+    "lead": "What changes when the same map uses residents per unit of land instead of total population?",
+    "detail": "This illustrative Texas graphic explores color, road overlays and the placement of settlement labels. Some city labels are duplicated or misplaced, so I retain it as a design study only. The accompanying code checks repeated labels and calculates density from polygon area on an independent example.",
+    "tools": "Cartography, population density, quality control",
+    "images": [
+      {
+        "id": "us-population",
+        "src": "us-population.jpg",
+        "alt": "Illustrative Texas graphic with a warm-to-cool palette and unverified place labels"
+      }
+    ]
+  },
+  {
+    "key": "kivu",
+    "repo": "kivu-annual-forest-loss",
+    "title": "A year-by-year view of forest loss",
+    "place": "Kivu, DR Congo",
+    "theme": "Forests",
+    "date": "2001 to 2012",
+    "lead": "The corridor from Lake Kivu to Lake Edward crosses protected forests and densely settled land.",
+    "detail": "The map uses a different color for each recorded year of forest loss. Reserve boundaries and settlements give context to the changes. In the companion example each initially forested cell contributes to only its first year of loss, with separate totals inside and outside protected areas.",
+    "tools": "Forest monitoring, annual loss, protected areas",
+    "images": [
+      {
+        "id": "global-forest",
+        "src": "global-forest.jpg",
+        "alt": "Annual forest loss near Virunga and the Rwanda and Uganda borders"
+      }
+    ]
+  },
+  {
+    "key": "ndjili",
+    "repo": "ndjili-watershed-slopes",
+    "title": "Slopes in the N’djili watershed",
+    "place": "Kinshasa, DR Congo",
+    "theme": "Terrain & risk",
+    "date": "Terrain analysis",
+    "lead": "The rivers of Matete, N’djili and Tshangu connect a varied landscape across several municipalities.",
+    "detail": "The map overlays waterways and administrative boundaries on a terrain surface. I use it to examine steep ground around Kisenso in relation to the river network. The independent example derives percent slope from elevations on a regular grid. Soil, rainfall and drainage data would also be needed to estimate erosion.",
+    "tools": "Elevation models, GIS, watershed mapping",
+    "images": [
+      {
+        "id": "ndjili",
+        "src": "ndjili.jpg",
+        "alt": "Terrain classes, municipal boundaries and rivers near Matete, Kisenso and N’djili"
+      }
+    ]
+  },
+  {
+    "key": "maringa",
+    "repo": "maringa-fire-density",
+    "title": "Fire density through the seasons",
+    "place": "Maringa-Lopori-Wamba, DR Congo",
+    "theme": "Terrain & risk",
+    "date": "2016",
+    "lead": "Four observation windows show how fire detections shift across a conservation landscape.",
+    "detail": "I compared MODIS detections in January, June, September to October and December. A two-month observation window has more time to accumulate detections than a single month, so the public example normalizes the density surface by observed days. Cloud cover and repeat passes still affect comparisons.",
+    "tools": "MODIS, density estimation, seasonal analysis",
+    "images": [
+      {
+        "id": "maringa",
+        "src": "maringa.jpg",
+        "alt": "Four fire density maps of the Maringa-Lopori-Wamba landscape in 2016"
+      }
+    ]
+  }
+]
