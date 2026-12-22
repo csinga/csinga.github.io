@@ -1,0 +1,26 @@
+name: Archive my portfolio maps
+on:
+  push:
+    branches: [main]
+    paths: ["tools/photos.json", "tools/import_photos.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.repository == 'csinga/csinga.github.io' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve the published map files
+        run: python3 tools/import_photos.py
+      - name: Save original media with my website
+        run: |
+          git config user.name "Cedric Singa"
+          git config user.email "28785750+csinga@users.noreply.github.com"
+          git add -- docs/media/
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve original maps and portrait from my Wix portfolio"
+            git push origin HEAD:main
+          fi
