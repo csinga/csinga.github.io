@@ -1,0 +1,51 @@
+/* The study keeps the atlas typography and leaves the shared map viewer intact. */
+.study:has(.napa) { padding-top: 25px }
+.study:has(.napa) .back { margin-bottom: 24px }
+.napa-heading { display:flex; gap:18px 32px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.napa-heading h1 { font-size:clamp(40px,4.6vw,72px); margin-top:10px }
+.napa-lead { font:clamp(21px,1.85vw,27px)/1.36 var(--serif); max-width:76ch; margin:18px 0 27px; letter-spacing:-.015em }
+#comparison { background:#fff; border:1px solid var(--line); padding:clamp(12px,1.5vw,24px); border-radius:6px; overflow:hidden }
+.compare-pair { display:grid; grid-template-columns:minmax(0,2988fr) minmax(0,1594fr); gap:2%; align-items:start }
+.compare-pair figure { margin:0; min-width:0 }
+.compare-pair figcaption { display:flex; justify-content:space-between; gap:8px; align-items:baseline; margin:0; padding-bottom:10px; border-bottom:1px solid var(--line) }
+.compare-pair figcaption span, .route span, .ndvi thead th { font:500 12px/1.45 var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--rust) }
+.compare-pair figcaption a { white-space:nowrap }
+.compare-pair .plate { margin-top:12px; border:none; border-radius:0; padding:0; overflow:hidden; aspect-ratio:2988 / 2480 }
+/* Only hide the unused right margin on the source sheet. Zoom opens the entire PNG. */
+.compare-pair .plate img { width:117.36948%; height:auto; max-width:none; max-height:none; margin:0 }
+.compare-pair video { display:block; width:100%; height:auto; aspect-ratio:43/56; background:var(--ink); border-radius:3px; margin-top:calc(12px + 15.06%) }
+.route { display:flex; align-items:center; gap:5px 9px; flex-wrap:wrap; padding-top:15px; margin-top:12px; border-top:1px solid var(--line) }
+.route span { margin-right:5px; color:var(--muted) }
+.route button { border:1px solid var(--line); border-radius:22px; padding:8px 16px; font-size:14px }
+.route button:hover,.route button[aria-current] { color:white; background:var(--green); border-color:var(--green) }
+#flight-route { color:var(--muted); font-size:14px; margin-top:12px; max-width:110ch }
+.study-row { display:grid; grid-template-columns:31% minmax(0,1fr); gap:6%; padding-top:44px; margin-top:44px; border-top:1px solid var(--line) }
+.study-row h2 { margin-top:11px; font-size:clamp(35px,3.4vw,49px) }
+.study-row h3 { margin-bottom:12px }
+.study-row p + h3 { margin-top:30px }
+.study-row p { color:#354f49; font-size:17px; line-height:1.68; max-width:72ch }
+.study-row p + p { margin-top:16px }
+.study-row .under { margin-top:22px }
+.study-row .formula { background:#e7eee2; color:var(--green); font:500 clamp(14px,1.3vw,18px)/1.5 var(--mono); padding:14px 18px; border-left:3px solid var(--green) }
+.study-row .credits { font-size:14px; color:var(--muted); padding-top:18px; border-top:1px solid var(--line) }
+.ndvi { width:100%; border-collapse:collapse; margin-top:20px; color:#354f49 }
+.ndvi i { display:inline-block; width:17px; height:13px; margin-right:10px; border:1px solid #0001 }
+.ndvi td,.ndvi th { padding:9px 0; text-align:left; font-weight:normal; border-bottom:1px solid var(--line) }
+.ndvi tr > :last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+@media(max-width:850px) {
+  .study-row { grid-template-columns:1fr; gap:18px; margin-top:32px; padding-top:28px }
+  .study-row .under { margin-top:12px }
+  .route button { padding:8px 12px }
+}
+@media(max-width:700px) {
+  .napa-heading .primary { padding:10px 16px; font-size:14px }
+  .compare-pair { display:block }
+  .compare-pair figure + figure { margin-top:22px }
+  .compare-pair video { width:min(100%,420px); margin:12px auto 0 }
+  .route span { flex-basis:100%; margin-bottom:5px }
+  .route button { min-height:42px }
+  .study-row p { font-size:16px }
+  .ndvi { font-size:14px }
+  .ndvi i { margin-right:6px; width:12px }
+  .compare-pair figcaption span { font-size:11px }
+}

@@ -405,9 +405,14 @@
     "place": "California, USA",
     "theme": "Land cover",
     "date": "Landsat 8",
-    "lead": "Near-infrared reflectance separates patches of dense vegetation from sparsely covered land and water.",
-    "detail": "I mapped five NDVI classes from Landsat 8, keeping the original breakpoints at −0.1, 0.1, 0.3 and 0.5. The false-color inset shows the scene behind the classification. Greenness depends on season, irrigation and cover type, so a single image cannot diagnose plant health.",
-    "tools": "Landsat 8, NDVI, surface reflectance",
+    "lead": "A vineyard near Yountville and an oak woodland can both appear dark green on a Landsat map. The 3D view shows how those landscapes differ on the ground.",
+    "detail": "Napa County established its Agricultural Preserve in 1968 to protect farmland as towns expanded. Look at the boundary between Yountville and the vineyards. A single 30 × 30 m pixel there can include vines, bare soil and pavement.",
+    "tools": "Landsat 8, NDVI, surface reflectance, 3D flight, vineyards, Napa County, Yountville, Lake Berryessa, Python, GDAL, C++, building footprints",
+    "flight": {
+      "source": "napa-flight.mp4",
+      "poster": "napa-flight.jpg",
+      "stops": [["Overview", 0], ["Napa", 6.4], ["Yountville", 14.2], ["Vineyard", 20], ["Lake Hennessey", 27.8], ["Lake Berryessa", 34.5]]
+    },
     "images": [
       {
         "id": "napa",

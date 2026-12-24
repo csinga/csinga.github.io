@@ -2,23 +2,92 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vegetation across Napa Valley | Cedric Singa</title>
-<meta name="description" content="Near-infrared reflectance separates patches of dense vegetation from sparsely covered land and water.">
+<meta name="description" content="A vineyard near Yountville and an oak woodland can both appear dark green on a Landsat map. The 3D view shows how those landscapes differ on the ground.">
 <meta name="author" content="Cedric Singa">
-<meta property="og:title" content="Vegetation across Napa Valley | Cedric Singa"><meta property="og:description" content="Near-infrared reflectance separates patches of dense vegetation from sparsely covered land and water.">
+<meta property="og:title" content="Vegetation across Napa Valley | Cedric Singa"><meta property="og:description" content="A vineyard near Yountville and an oak woodland can both appear dark green on a Landsat map. The 3D view shows how those landscapes differ on the ground.">
 <meta property="og:image" content="https://csinga.github.io/previews/napa.jpg"><meta property="og:url" content="https://csinga.github.io/projects/napa/">
 <link rel="canonical" href="https://csinga.github.io/projects/napa/"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
-<script src="/site.js" defer></script></head>
+<script src="/site.js" defer></script><link rel="stylesheet" href="/projects/napa/study.css"><script src="/projects/napa/flight.js" defer></script></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="/"><img width="37" height="37" src="/mark.svg" alt="">Cedric Singa</a>
 <nav aria-label="Main"><a href="/#projects" aria-current="page">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="gh" href="https://github.com/csinga">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="content">
 <article class="wrap study"><a class="back" href="/#projects">← Project atlas</a>
-<div class="split"><div class="notes"><div class="eyebrow">Land cover &nbsp; / &nbsp; Landsat 8</div>
-<h1>Vegetation across Napa Valley</h1><div class="place">California, USA</div>
-<p class="lead">Near-infrared reflectance separates patches of dense vegetation from sparsely covered land and water.</p><p>I mapped five NDVI classes from Landsat 8, keeping the original breakpoints at −0.1, 0.1, 0.3 and 0.5. The false-color inset shows the scene behind the classification. Greenness depends on season, irrigation and cover type, so a single image cannot diagnose plant health.</p>
-<p class="tech">Landsat 8, NDVI, surface reflectance</p><a class="primary" href="https://github.com/csinga/napa-valley-ndvi">View code on GitHub ↗</a><p class="fine">The code uses sample inputs to illustrate the method. Its example results are separate from the mapped study.</p></div>
-<div class="plates"><figure><a class="plate" href="/media/napa.png" aria-label="Enlarge image 1, Napa vegetation classes and false-color Landsat inset"><img alt="Napa vegetation classes and false-color Landsat inset" src="/previews/napa.jpg" ><span aria-hidden="true">⤢</span></a>
-<figcaption>Napa vegetation classes and false-color Landsat inset <a href="/media/napa.png" target="_blank" rel="noopener">Full resolution ↗</a></figcaption></figure></div></div>
+<div class="napa">
+  <div class="napa-heading">
+    <div>
+      <div class="eyebrow">Land cover &nbsp; / &nbsp; California, USA</div>
+      <h1>Vegetation across Napa Valley</h1>
+    </div>
+    <a class="primary" href="https://github.com/csinga/napa-valley-ndvi">View study on GitHub ↗</a>
+  </div>
+  <p class="napa-lead">A vineyard near Yountville and an oak woodland can both appear dark green on a Landsat map. The 3D view shows how those landscapes differ on the ground.</p>
+  <section id="comparison" aria-label="Compare the original map and 3D flight">
+    <div class="compare-pair">
+      <figure>
+        <figcaption><span>01 &nbsp; Landsat 8 NDVI</span><a href="/media/napa.png" target="_blank" rel="noopener">Full map ↗</a></figcaption>
+        <a class="plate" href="/media/napa.png" aria-label="Enlarge the original Napa Valley classification map"><img src="/media/napa.png" alt="Napa vegetation classes and false-color Landsat inset" width="3507" height="2480"></a>
+      </figure>
+      <figure>
+        <figcaption><span>02 &nbsp; 3D flight</span><a href="/media/napa-flight.mp4">Open MP4 ↗</a></figcaption>
+        <video id="napa-flight" controls playsinline muted preload="metadata" width="602" height="784" aria-label="Silent flight through Napa Valley" aria-describedby="flight-route" poster="/previews/napa-flight.jpg" src="/media/napa-flight.mp4"><a href="/media/napa-flight.mp4">Watch the flight as an MP4</a></video>
+      </figure>
+    </div>
+    <div class="route" role="group" aria-label="Play the 3D flight from a location" hidden>
+      <span>Play from</span><button type="button" data-start="0">Overview</button><button type="button" data-start="6.4">Napa</button><button type="button" data-start="14.2">Yountville</button><button type="button" data-start="20">Vineyard</button><button type="button" data-start="27.8">Lake Hennessey</button><button type="button" data-start="34.5">Lake Berryessa</button>
+    </div>
+    <p id="flight-route">The silent flight follows the Napa River through town, passes vineyard rows near Yountville, crosses the hills to Lake Hennessey and Lake Berryessa, and returns to the full map extent.</p>
+  </section>
+
+  <section class="study-row" id="classification">
+    <div><div class="eyebrow">Landsat 8 &nbsp; / &nbsp; 30 m</div><h2>What does a dark green pixel mean?</h2></div>
+    <div>
+      <p>Napa County established its Agricultural Preserve in 1968 to protect farmland as towns expanded. Look at the boundary between Yountville and the vineyards. A single 30 × 30 m pixel there can include vines, bare soil and pavement.</p>
+      <p>I calculated the <a href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index">Normalized Difference Vegetation Index</a> from Landsat 8 Collection 2 Level-2 surface reflectance. Band 5 measures near-infrared light and Band 4 measures red light.</p>
+      <p class="formula">NDVI = (Band 5 − Band 4) / (Band 5 + Band 4)</p>
+      <p>Four thresholds separate the five classes. A value on a threshold enters the class that begins there. Dark green starts at 0.5, whether the vegetation is an oak canopy or a vineyard.</p>
+      <table class="ndvi">
+        <caption class="sr">NDVI classes used in the original map</caption>
+        <thead><tr><th scope="col">Map class</th><th scope="col">NDVI range</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i style="background:#08306b"></i>Water</th><td>−1.0 to &lt; −0.1</td></tr>
+          <tr><th scope="row"><i style="background:#8c510a"></i>Barren or fallow</th><td>−0.1 to &lt; 0.1</td></tr>
+          <tr><th scope="row"><i style="background:#d9ef8b"></i>Sparse vegetation</th><td>0.1 to &lt; 0.3</td></tr>
+          <tr><th scope="row"><i style="background:#66bd63"></i>Moderate vegetation</th><td>0.3 to &lt; 0.5</td></tr>
+          <tr><th scope="row"><i style="background:#006837"></i>Dense vegetation</th><td>0.5 to 1.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="study-row" id="reconstruction">
+    <div>
+      <div class="eyebrow">Python &nbsp; / &nbsp; GDAL &nbsp; / &nbsp; C++</div>
+      <h2>Building the 3D landscape</h2>
+      <a class="under" href="https://github.com/csinga/napa-valley-ndvi/tree/main/reconstruction">Methods and source data ↗</a>
+    </div>
+    <div>
+      <h3>Terrain and vegetation</h3>
+      <p>I recovered the five classes from the original map’s colors and used the printed coordinates to align them with USGS elevation data in UTM zone 10N (EPSG:32610). I used a 12.5 m terrain grid and exaggerated relief by 1.68× to show the slopes. The Landsat pixels still cover 30 × 30 m.</p>
+      <p>Greenness and slope guided the placement of trees. Mapped vineyard boundaries helped orient the rows. Canopy heights are estimates. I had no LiDAR measurements of individual trees.</p>
+      <h3>Towns and infrastructure</h3>
+      <p>OpenAddresses processed Napa County’s 67,555 building footprint records and 51,031 parcel records on January 16, 2026. Individual features can be older than the extracts.</p>
+      <p>I split multipart footprints into 67,598 polygons. I removed 276 smaller than 9 m² and 12,393 outside the model bounds. I extruded the remaining 54,929 polygons in C++, using area and location to estimate building heights.</p>
+      <p>Gaps between parcels and VINE Transit routes helped me approximate street locations. The river crossings and Highway 29 alignment are approximate. The vehicles and three people working in the vineyard are simulated.</p>
+      <p><a href="https://github.com/csinga/napa-valley-ndvi/blob/main/reconstruction/footprints.py">Footprint preparation script ↗</a> &nbsp; <a href="https://github.com/csinga/napa-valley-ndvi/blob/main/reconstruction/counts.json">Verified counts ↗</a></p>
+    </div>
+  </section>
+
+  <section class="study-row" id="fieldwork">
+    <div><div class="eyebrow">Interpretation</div><h2>Where to check in the field</h2></div>
+    <div>
+      <p>In one Napa vineyard, <a href="https://ntrs.nasa.gov/citations/20030054505">Johnson (2003)</a> compared satellite NDVI with ground measurements at six sites on four dates. NDVI explained 92% of the variation in leaf area index in that study. A vineyard-specific relationship needs local calibration before applying it elsewhere.</p>
+      <p>At two oak sites near Yountville, <a href="https://www.napacounty.gov/DocumentCenter/View/31841/2023-Napa-County-Annual-Groundwater-Monitoring-Report?bidId=#page=143">Napa County’s 2023 groundwater report</a> tracked both NDVI and the Normalized Difference Moisture Index. The two indices declined in 2020 and 2021 and partially recovered in 2023.</p>
+      <p>The map captures one point in time. To help growers prioritize visits, I would compare similar blocks at the same growth stage across seasons. Where greenness stays low, I would check soil moisture, canopy condition and exposed soil before drawing conclusions about water stress.</p>
+      <p class="credits">The <a href="https://github.com/csinga/napa-valley-ndvi/blob/main/ndvi.py">Python NDVI example</a> uses synthetic inputs. The building script uses the archived county extract. Vineyard boundaries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <a href="https://github.com/csinga/napa-valley-ndvi/tree/main/reconstruction#data-sources">All data credits ↗</a></p>
+    </div>
+  </section>
+</div>
 <div class="adjacent"><a href="/projects/malaria/">← Classifying blood cell images</a><a href="/projects/virunga/">Terrain and habitat in Virunga →</a></div></article>
 <dialog aria-label="Image viewer"><div class="toolbar"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button><button id="zoom">Zoom in</button><a id="full" target="_blank" rel="noopener">Original ↗</a><button id="close" aria-label="Close viewer">×</button></div>
 <div class="stage" tabindex="0"><img alt=""></div><div class="description" aria-live="polite"></div></dialog></main>

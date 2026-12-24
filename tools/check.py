@@ -20,7 +20,7 @@ class Check(HTMLParser):
         if "id" in row:
             assert row["id"] not in ids[page], (page,row["id"])
             ids[page].add(row["id"])
-        for k in ("href","src"):
+        for k in ("href","src","poster"):
             if k in row:
                 dest=urlsplit(row[k])
                 if dest.scheme or dest.netloc:

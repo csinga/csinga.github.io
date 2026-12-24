@@ -30,7 +30,7 @@ def save(path, content):
     dst.write_text(content.strip()+"\n", encoding="utf-8")
 
 
-def page(path, title, content, description, cover="virunga-1", section=""):
+def page(path, title, content, description, cover="virunga-1", section="", extra_head=""):
     canonical = ORIGIN+"/"+path
     urls.append(canonical)
     def link(label,href):
@@ -46,7 +46,7 @@ def page(path, title, content, description, cover="virunga-1", section=""):
 <meta property="og:title" content="{title} | Cedric Singa"><meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{ORIGIN}/previews/{cover}.jpg"><meta property="og:url" content="{canonical}">
 <link rel="canonical" href="{canonical}"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
-<script src="/site.js" defer></script></head>
+<script src="/site.js" defer></script>{extra_head}</head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="/"><img width="37" height="37" src="/mark.svg" alt="">Cedric Singa</a>
 <nav aria-label="Main">{link("Projects","/#projects")}{link("About","/about/")}{link("Contact","/contact/")}<a class="gh" href="{GH}">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
@@ -57,9 +57,10 @@ def page(path, title, content, description, cover="virunga-1", section=""):
 
 def card(p):
     im = p["images"][0]
+    label = p["theme"] + (" · 3D flight" if "flight" in p else "")
     return f"""<a class="card" data-theme="{esc(p['theme'])}" data-tags="{esc(p['tools']+' '+p['date']+' '+p['repo'])}" href="{url(p['key'])}">
 <div class="crop c-{p['key']}"><img loading="lazy" alt="" src="/previews/{im['id']}.jpg"></div>
-<div class="caption">{esc(p['theme'])}<span>↗</span></div>
+<div class="caption">{esc(label)}<span>↗</span></div>
 <h3>{esc(p['title'])}</h3><div class="location">{esc(p['place'])}</div></a>"""
 
 
@@ -96,6 +97,22 @@ def home():
 ""","Explore Cedric Singa’s maps, research projects, and code in Earth observation, GIS, AI evaluation and applied data science.")
 
 
+def flight_study(p):
+    im, flight = p["images"][0], p["flight"]
+    path = url(p["key"])
+    head = (f'<link rel="stylesheet" href="{path}study.css">'
+            f'<script src="{path}flight.js" defer></script>')
+    stops = "".join(f'<button type="button" data-start="{start}">{esc(label)}</button>'
+                    for label, start in flight["stops"])
+    template = (ROOT / "tools" / (p["key"] + ".html")).read_text(encoding="utf-8")
+    layout = template.strip().format(
+        title=esc(p["title"]), lead=esc(p["lead"]), detail=esc(p["detail"]),
+        place=esc(p["place"]), theme=esc(p["theme"]), repo=f'{GH}/{p["repo"]}',
+        image=esc(im["src"]), alt=esc(im["alt"]), video=esc(flight["source"]),
+        poster=esc(flight["poster"]), stops=stops)
+    return layout, head
+
+
 def study(i,key):
     p = by_key[key]
     media = []
@@ -105,16 +122,20 @@ def study(i,key):
 <figcaption>{alt} <a href="/media/{im['src']}" target="_blank" rel="noopener">Full resolution ↗</a></figcaption></figure>""")
     prev,nxt=order[i-1],order[(i+1)%len(order)]
     text = "The repository includes my original notebooks and a separate comparison script." if key=="malaria" else "The code uses sample inputs to illustrate the method. Its example results are separate from the mapped study."
-    page(url(key)[1:],p["title"],f"""
-<article class="wrap study"><a class="back" href="/#projects">← Project atlas</a>
-<div class="split"><div class="notes"><div class="eyebrow">{esc(p['theme'])} &nbsp; / &nbsp; {esc(p['date'])}</div>
+    extra_head = ""
+    layout = f"""<div class="split"><div class="notes"><div class="eyebrow">{esc(p['theme'])} &nbsp; / &nbsp; {esc(p['date'])}</div>
 <h1>{esc(p['title'])}</h1><div class="place">{esc(p['place'])}</div>
 <p class="lead">{esc(p['lead'])}</p><p>{esc(p['detail'])}</p>
 <p class="tech">{esc(p['tools'])}</p><a class="primary" href="{GH}/{p['repo']}">View code on GitHub ↗</a><p class="fine">{text}</p></div>
-<div class="plates">{''.join(media)}</div></div>
+<div class="plates">{''.join(media)}</div></div>"""
+    if "flight" in p:
+        layout, extra_head = flight_study(p)
+    page(url(key)[1:],p["title"],f"""
+<article class="wrap study"><a class="back" href="/#projects">← Project atlas</a>
+{layout}
 <div class="adjacent"><a href="{url(prev)}">← {esc(by_key[prev]['title'])}</a><a href="{url(nxt)}">{esc(by_key[nxt]['title'])} →</a></div></article>
 <dialog aria-label="Image viewer"><div class="toolbar"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button><button id="zoom">Zoom in</button><a id="full" target="_blank" rel="noopener">Original ↗</a><button id="close" aria-label="Close viewer">×</button></div>
-<div class="stage" tabindex="0"><img alt=""></div><div class="description" aria-live="polite"></div></dialog>""",p['lead'],p["images"][0]["id"],"Projects")
+<div class="stage" tabindex="0"><img alt=""></div><div class="description" aria-live="polite"></div></dialog>""",p['lead'],p["images"][0]["id"],"Projects",extra_head)
 
 
 def basic(slug,title,lead,body,section=""):
